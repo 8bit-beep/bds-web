@@ -19,10 +19,12 @@ export const ModalProvider = ({ baseZIndex = 10000 }: ModalProviderProps) => {
           $zIndex={baseZIndex + index}
           onClick={index === modals.length - 1 ? closeModal : undefined}>
           <S.Modal onClick={(e) => e.stopPropagation()}>
-            <S.ModalHeader>
-              <S.ModalTitle>{modal.content.title}</S.ModalTitle>
-              <CloseIcon onClose={closeModal} />
-            </S.ModalHeader>
+            {(modal.content.title || !modal.content.hideClose) && (
+              <S.ModalHeader>
+                <S.ModalTitle>{modal.content.title}</S.ModalTitle>
+                {!modal.content.hideClose && <CloseIcon onClose={closeModal} />}
+              </S.ModalHeader>
+            )}
             {modal.content.content}
           </S.Modal>
         </S.Overlay>
