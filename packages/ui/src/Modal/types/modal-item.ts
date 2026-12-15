@@ -4,6 +4,7 @@ export interface ModalItem {
 }
 
 export interface Modal {
-  title: string;
+  title?: string;
   content: React.ReactNode;
+  hideClose?: boolean;
 }

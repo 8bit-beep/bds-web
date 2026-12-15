@@ -9,6 +9,7 @@ const bg = {
     ghost: "transparent",
     text: "transparent",
     danger: colors.red.light,
+    neutral: colors.greyScale[10],
   },
 
   hover: {
@@ -17,6 +18,7 @@ const bg = {
     ghost: "transparent",
     text: colors.greyScale[10],
     danger: colors.red.dark,
+    neutral: colors.greyScale[20],
   },
 
   disabled: {
@@ -25,6 +27,7 @@ const bg = {
     ghost: "transparent",
     text: "transparent",
     danger: colors.greyScale[20],
+    neutral: colors.greyScale[10],
   },
 } as const;
 
@@ -35,6 +38,7 @@ const text = {
     ghost: colors.blue.light,
     text: colors.blue.light,
     danger: colors.static.white,
+    neutral: colors.greyScale[60],
   },
 
   hover: {
@@ -43,6 +47,7 @@ const text = {
     ghost: colors.blue.light,
     text: colors.blue.light,
     danger: colors.static.white,
+    neutral: colors.greyScale[60],
   },
 
   disabled: {
@@ -51,6 +56,7 @@ const text = {
     ghost: colors.greyScale[20],
     text: colors.greyScale[20],
     danger: colors.greyScale[10],
+    neutral: colors.greyScale[20],
   },
 } as const;
 

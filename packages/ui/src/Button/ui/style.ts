@@ -20,5 +20,7 @@ export const Button = styled.button<{
   justify-content: center;
   gap: 10px;
   box-sizing: border-box;
+  white-space: nowrap;
+  min-width: 0;
 `;
 

@@ -27,7 +27,7 @@ const VariantCell = ({
 
 export const UiShowcase = () => {
   const buttonTypes = useMemo(
-    () => ["primary", "secondary", "ghost", "text", "danger"] as const,
+    () => ["primary", "secondary", "ghost", "text", "danger", "neutral"] as const,
     []
   );
   const buttonSizes = useMemo(() => ["small", "medium", "large"] as const, []);
@@ -156,7 +156,7 @@ export const UiShowcase = () => {
         title="Button — 모든 조합"
         description="buttonType × buttonSize × showIcon × disabled"
         code={[
-          "// buttonType: primary | secondary | ghost | text | danger",
+          "// buttonType: primary | secondary | ghost | text | danger | neutral",
           "// buttonSize: small | medium | large",
           "// showIcon: boolean",
           "// disabled: boolean",
@@ -311,6 +311,7 @@ export const UiShowcase = () => {
           'import { modal } from "@beep-ds/ui";',
           "",
           "modal.open({ title: 'Title', content: <div>Content</div> });",
+          "modal.open({ hideClose: true, content: <div>Content</div> });",
           "modal.close();",
           "modal.closeAll();",
         ].join("\n")}>
@@ -363,6 +364,33 @@ export const UiShowcase = () => {
               });
             }}>
             Open stack x3
+          </Button>
+
+          <Button
+            buttonType="secondary"
+            onClick={() =>
+              modal.open({
+                hideClose: true,
+                content: (
+                  <div className="w-60 flex flex-col gap-4">
+                    <p className="text-accent text-static-black">
+                      헤더 없는 확인 모달
+                    </p>
+                    <p className="text-caption2 text-greyscale-50">
+                      hideClose로 닫기 버튼을, title 생략으로 헤더를 없앱니다.
+                    </p>
+                    <Button
+                      buttonType="primary"
+                      buttonSize="medium"
+                      onClick={() => modal.close()}
+                      style={{ flex: 1 }}>
+                      확인
+                    </Button>
+                  </div>
+                ),
+              })
+            }>
+            Open without header
           </Button>
 
           <Button buttonType="text" onClick={() => modal.close()}>
