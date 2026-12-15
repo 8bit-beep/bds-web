@@ -27,7 +27,7 @@ const VariantCell = ({
 
 export const UiShowcase = () => {
   const buttonTypes = useMemo(
-    () => ["primary", "secondary", "ghost", "text", "danger"] as const,
+    () => ["primary", "secondary", "ghost", "text", "danger", "neutral"] as const,
     []
   );
   const buttonSizes = useMemo(() => ["small", "medium", "large"] as const, []);
@@ -156,7 +156,7 @@ export const UiShowcase = () => {
         title="Button — 모든 조합"
         description="buttonType × buttonSize × showIcon × disabled"
         code={[
-          "// buttonType: primary | secondary | ghost | text | danger",
+          "// buttonType: primary | secondary | ghost | text | danger | neutral",
           "// buttonSize: small | medium | large",
           "// showIcon: boolean",
           "// disabled: boolean",

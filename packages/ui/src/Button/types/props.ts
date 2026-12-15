@@ -1,4 +1,10 @@
-export type ButtonType = "primary" | "secondary" | "ghost" | "text" | "danger";
+export type ButtonType =
+  | "primary"
+  | "secondary"
+  | "ghost"
+  | "text"
+  | "danger"
+  | "neutral";
 
 export type ButtonSize = "small" | "medium" | "large";
 
